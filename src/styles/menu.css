@@ -144,6 +144,21 @@
   background: var(--tono);
   box-shadow: 0 0 12px var(--tono);
 }
+
+/* Opción bloqueada ("Pronto"): se ve pero no abre nada */
+.sidebar-link.sidebar-pronto,
+.sidebar-link.sidebar-pronto:hover { cursor: not-allowed; color: rgba(255, 255, 255, .45); background: none; transform: none; }
+.sidebar-link.sidebar-pronto .sidebar-link-icono { opacity: .55; transform: none; }
+.sidebar-pronto-etiqueta {
+  margin-left: auto;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 700;
+  color: #8fd6ae;
+  background: rgba(92, 196, 137, .16);
+}
+
 .sidebar-link-icono {
   display: grid;
   place-items: center;

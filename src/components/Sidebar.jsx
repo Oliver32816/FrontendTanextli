@@ -25,8 +25,9 @@ const SECCIONES = [
   { to: '/categoria/numeros', texto: 'Números', Icono: IconNumeros, tono: 'azul' },
   { to: '/categoria/familia', texto: 'Familia', Icono: IconFamilia, tono: 'naranja' },
   { to: '/categoria/frases', texto: 'Frases', Icono: IconFrases, tono: 'verde' },
-  { to: '/camara', texto: 'XAR Náhuatl', Icono: IconCamara, tono: 'azul' },
-]
+   // Fase 2: XAR sigue funcionando, pero el botón queda bloqueado con "Pronto" hasta liberarlo.
+  // Para desbloquearlo basta con borrar "pronto: true".
+  { to: '/camara', texto: 'XAR Náhuatl', Icono: IconCamara, tono: 'azul', pronto: true },]
 
 // Escudo para el enlace de privacidad
 function IconEscudo() {
@@ -87,13 +88,20 @@ function Sidebar() {
     window.location.replace('/')
   }
 
-  const enlace = ({ to, texto, Icono, tono, end }, i) => (
+    const enlace = ({ to, texto, Icono, tono, end, pronto }, i) => (pronto ? (
+    <span key={to} className={`sidebar-link sidebar-pronto ${tono ? `sidebar-tono-${tono}` : ''}`}
+      style={{ '--i': i }} aria-disabled="true" title="Disponible pronto">
+      <span className="sidebar-link-icono"><Icono /></span>
+      <span>{texto}</span>
+      <span className="sidebar-pronto-etiqueta">Pronto</span>
+    </span>
+  ) : (
     <NavLink key={to} to={to} end={end} className={`sidebar-link ${tono ? `sidebar-tono-${tono}` : ''}`}
       style={{ '--i': i }}>
       <span className="sidebar-link-icono"><Icono /></span>
       <span>{texto}</span>
     </NavLink>
-  )
+  ))
 
   return (
     <>
